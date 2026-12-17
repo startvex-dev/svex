@@ -1,0 +1,29 @@
+[package]
+name = "svex-sale"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "svex_sale"
+crate-type = ["cdylib", "lib"]
+
+[features]
+default = []
+mainnet = []
+devnet-isolated = []
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+anchor-lang = "=1.1.2"
+anchor-spl = { version = "=1.1.2", default-features = false, features = ["token"] }
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+opt-level = "z"
