@@ -3,6 +3,16 @@
 use anchor_lang::prelude::*;
 use anchor_spl::token::{self, Mint, Token, TokenAccount, TransferChecked};
 
+#[cfg(not(feature = "no-entrypoint"))]
+solana_security_txt::security_txt! {
+    name: "STARTVEX SVEX",
+    project_url: "https://startvex.com/",
+    contacts: "email:startvex@startvex.com",
+    policy: "https://startvex.com/seguranca.html",
+    preferred_languages: "pt,en",
+    source_code: "https://github.com/startvex-dev/svex"
+}
+
 #[cfg(any(feature = "mainnet", not(feature = "devnet-isolated")))]
 declare_id!("HYfg5mj6J3DuNH2rTfdRF7DAdVqeJtuUio5UkXApNMbk");
 #[cfg(all(feature = "devnet-isolated", not(feature = "mainnet")))]
